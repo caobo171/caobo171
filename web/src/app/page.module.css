@@ -1,3 +1,8 @@
+/* The portrait glow reaches past the page edge on narrow screens. */
+.main {
+  overflow-x: clip;
+}
+
 .wrap {
   width: min(100% - 2rem, var(--wide));
   margin-inline: auto;
@@ -260,6 +265,38 @@
   background: rgba(248, 216, 134, 0.12);
   color: var(--gold);
   font-weight: 600;
+}
+
+.appHead {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.appHead img {
+  flex: none;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.featured .appHead {
+  margin-top: 1.25rem;
+}
+
+.featured .appHead h3 {
+  margin-top: 0;
+}
+
+.appHead .cardMeta {
+  margin: 0.2rem 0 0;
+}
+
+.linkCard > h3 + .cardMeta {
+  margin: 0.3rem 0 0;
+}
+
+.wideCard {
+  grid-column: 1 / -1;
 }
 
 .stats {

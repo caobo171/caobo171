@@ -51,7 +51,7 @@ export default function HomePage() {
     <>
       <SiteHeader current="home" />
 
-      <main>
+      <main className={styles.main}>
         <section className={`${styles.wrap} ${styles.hero}`}>
           <div>
             <h1 className={styles.headline}>
@@ -113,9 +113,12 @@ export default function HomePage() {
               <article className={`${styles.card} ${styles.featured}`}>
                 <p className={styles.cardMeta}>
                   <span className={styles.tag}>Since 2016</span>
-                  English listening practice
+                  Web, iPhone and Android
                 </p>
-                <h3>WELE</h3>
+                <div className={styles.appHead}>
+                  <Image src="/apps/wele.jpg" alt="" width={56} height={56} />
+                  <h3>WELE</h3>
+                </div>
                 <p>
                   You play real audio, such as podcasts, interviews and the
                   news, type what you hear, and find out exactly which words
@@ -159,20 +162,53 @@ export default function HomePage() {
               </article>
 
               <Link className={`${styles.card} ${styles.linkCard}`} href="/leaf">
-                <p className={styles.cardMeta}>
-                  <span className={styles.tag}>New</span>
-                  iPhone and iPad
-                </p>
-                <h3>Leaf</h3>
+                <div className={styles.appHead}>
+                  <Image src="/apps/leaf.png" alt="" width={44} height={44} />
+                  <div>
+                    <h3>Leaf</h3>
+                    <p className={styles.cardMeta}>
+                      <span className={styles.tag}>New</span>
+                      iPhone and iPad app
+                    </p>
+                  </div>
+                </div>
                 <p>
                   A PDF reader that turns any PDF into a bound book on real
                   paper, with pages that curl and rustle. In review at Apple.
                 </p>
               </Link>
 
-              <Link className={`${styles.card} ${styles.linkCard}`} href="/evn30">
-                <p className={styles.cardMeta}>Free tool</p>
+              <a
+                className={`${styles.card} ${styles.linkCard}`}
+                href="https://crossocial.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className={styles.appHead}>
+                  <Image
+                    src="/apps/crossocial.png"
+                    alt=""
+                    width={44}
+                    height={44}
+                  />
+                  <div>
+                    <h3>Crossocial</h3>
+                    <p className={styles.cardMeta}>Web app</p>
+                  </div>
+                </div>
+                <p>
+                  A social media scheduler. Plan, schedule and publish posts
+                  and videos to Facebook, Instagram, Threads, YouTube, TikTok
+                  and X from one calendar.
+                </p>
+              </a>
+
+              <Link
+                className={`${styles.card} ${styles.linkCard} ${styles.wideCard}`}
+                href="/evn30"
+              >
                 <h3>VN30, gold or savings?</h3>
+                <p className={styles.cardMeta}>Free tool</p>
                 <p>
                   Set part of your salary aside every month since 2016 and see
                   where it went: a VN30 ETF, a bank deposit or SJC gold. Real
