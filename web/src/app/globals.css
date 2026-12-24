@@ -1,13 +1,20 @@
 :root {
-  --ink: #131832;
-  --ink-soft: #3a415c;
-  --gold: #f0b429;
-  --gold-deep: #c9921a;
-  --paper: #faf9f7;
-  --rule: #e4e1d8;
-  --link: #1a3a8a;
-  --link-hover: #131832;
+  /* Dark, warm theme. The old names stay so every page picks it up. */
+  --bg: #0b0a09;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.68);
+  --ink-faint: rgba(255, 255, 255, 0.5);
+  --gold: #f8d886;
+  --gold-deep: #e5c063;
+  --on-gold: #17130f;
+  --paper: var(--bg);
+  --card: rgba(255, 255, 255, 0.025);
+  --rule: rgba(255, 255, 255, 0.09);
+  --link: #f8d886;
+  --link-hover: #ffffff;
   --max: 42rem;
+  --wide: 72rem;
+  color-scheme: dark;
 }
 
 *,
@@ -23,15 +30,16 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
-  font-size: 1.125rem;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--ink);
   background:
-    radial-gradient(ellipse 120% 80% at 10% -20%, rgba(240, 180, 41, 0.08), transparent 50%),
-    radial-gradient(ellipse 90% 60% at 100% 0%, rgba(19, 24, 50, 0.04), transparent 45%),
-    var(--paper);
+    radial-gradient(ellipse 60% 34rem at 82% -6rem, rgba(248, 216, 134, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 30rem at 100% 4rem, rgba(160, 90, 120, 0.08), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -53,8 +61,8 @@ a:focus-visible {
 }
 
 ::selection {
-  background: rgba(240, 180, 41, 0.35);
-  color: var(--ink);
+  background: rgba(248, 216, 134, 0.3);
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,6 +93,17 @@ a:focus-visible {
 }
 
 @media print {
+  :root {
+    --ink: #131832;
+    --ink-soft: #3a415c;
+    --ink-faint: #5a607a;
+    --gold: #c9921a;
+    --rule: #e4e1d8;
+    --link: #1a3a8a;
+    --link-hover: #131832;
+    color-scheme: light;
+  }
+
   html,
   body {
     background: #fff;

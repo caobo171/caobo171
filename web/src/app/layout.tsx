@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const sourceSerif = Source_Serif_4({
+const inter = Inter({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "600", "700"],
-  variable: "--font-serif",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -31,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     // /evn30 sets a light/dark class on <html> before paint; React must not fight it.
-    <html lang="en" className={sourceSerif.variable} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
