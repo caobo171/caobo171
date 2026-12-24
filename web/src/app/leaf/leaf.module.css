@@ -1,0 +1,62 @@
+.main {
+  padding-block: 2.75rem 4rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.masthead {
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.title {
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0.35rem 0 0;
+}
+
+.section {
+  margin-top: 2rem;
+}
+
+.section h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.section p,
+.section ul {
+  margin: 0 0 0.8rem;
+  color: var(--ink-soft);
+}
+
+.section ul {
+  padding-left: 1.2rem;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.updated {
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
