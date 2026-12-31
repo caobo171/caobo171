@@ -1,0 +1,515 @@
+/* The page wears the hi-vis vest: yellow field, asphalt ink. Dark is kept for the app and the film. */
+.page {
+  --vis: #d7ff3e;
+  --asphalt: #14161a;
+  --panel: #23262c;
+  --kerb: #eceee9;
+  --chalk: #f2f3ee;
+  --grit: #4b505a;
+  --wide: 72rem;
+  font-family: var(--font-ride), "Overpass", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--asphalt);
+  background: var(--kerb);
+  color-scheme: light;
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page ul,
+.page ol {
+  margin: 0;
+}
+
+.page h1,
+.page h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.page h2 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+.page p {
+  text-wrap: pretty;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--asphalt);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wide));
+  margin-inline: auto;
+}
+
+/* Hero */
+.hero {
+  background: var(--vis);
+  padding-block: 1.5rem clamp(7rem, 15vw, 12rem);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand img {
+  border-radius: 0.8rem;
+  box-shadow: 0 0 0 2px var(--asphalt);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5.4rem);
+}
+
+.lede {
+  max-width: 32rem;
+  margin-top: 1.4rem !important;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem !important;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.stores :is(a, span) {
+  display: block;
+  padding: 0.95rem 1.4rem 0.8rem;
+  border: 2px solid var(--asphalt);
+  border-radius: 0.6rem;
+  text-decoration: none;
+}
+
+.stores a {
+  color: var(--vis);
+  background: var(--asphalt);
+}
+
+.small {
+  margin-top: 1rem !important;
+  font-size: 1rem;
+}
+
+/* The sound panel */
+.demo {
+  padding: 1.1rem;
+  color: var(--chalk);
+  background: var(--asphalt);
+  border-radius: 1.5rem;
+}
+
+.demo button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo button:focus-visible {
+  outline-color: var(--chalk);
+}
+
+.demoModes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.demoModes button {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.8rem 0.3rem 0.65rem;
+  color: #b9bdc6;
+  background: none;
+  border: 0;
+  border-radius: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+
+.demoModes button[aria-checked="true"] {
+  color: var(--asphalt);
+  background: var(--chalk);
+  font-weight: 700;
+}
+
+.demoModes svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.scope {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+}
+
+.legend {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.7rem 0.2rem 1rem;
+  border-top: 1px solid #3a3f48;
+  font-size: 1rem;
+  color: #c6cad2;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  background: #5c626e;
+}
+
+.legend span:first-child::before {
+  background: var(--chalk);
+}
+
+.legend span[data-on]::before {
+  background: var(--vis);
+}
+
+.demoSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--panel);
+  border-radius: 1rem;
+}
+
+.demoSwitch button {
+  padding: 1.05rem 0.5rem 0.9rem;
+  color: var(--chalk);
+  background: none;
+  border: 0;
+  border-radius: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.demoSwitch button[aria-pressed="true"] {
+  color: var(--asphalt);
+  background: var(--chalk);
+}
+
+.demoSwitch button[data-ride][aria-pressed="true"] {
+  background: var(--vis);
+}
+
+.demoNote {
+  min-height: 3.1rem;
+  margin-top: 0.9rem !important;
+  padding-inline: 0.2rem;
+  font-size: 1rem;
+  color: #c6cad2;
+}
+
+.stop {
+  padding: 0.2rem 0.4rem;
+  color: var(--chalk);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+
+/* Film, half on the vest and half on the kerb */
+.filmSection {
+  margin-top: clamp(-9rem, -10vw, -4rem);
+}
+
+.film {
+  position: relative;
+  overflow: hidden;
+  background: var(--asphalt);
+  border: 6px solid var(--asphalt);
+  border-radius: 1.25rem;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.playFilm {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.4rem 0.85rem 1.1rem;
+  color: var(--vis);
+  background: var(--asphalt);
+  border: 0;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.playFilm span {
+  font-weight: 400;
+}
+
+.playFilm svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.2rem;
+}
+
+/* Modes */
+.modes {
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.intro {
+  max-width: 36rem;
+  margin-top: 1.25rem !important;
+  font-size: 1.2rem;
+  color: var(--grit);
+}
+
+.modes ul {
+  margin-top: 2.5rem !important;
+  padding: 0;
+  list-style: none;
+}
+
+.modes li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 18rem;
+  gap: 1rem 2.5rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-top: 2px solid var(--asphalt);
+}
+
+.modes h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.modes h3 svg {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.modes li p {
+  color: var(--grit);
+}
+
+.curve {
+  width: 100%;
+  overflow: visible;
+}
+
+.curve line {
+  stroke: #a7aba3;
+  stroke-width: 1.5;
+}
+
+.curve polyline {
+  fill: none;
+  stroke: var(--asphalt);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Setup */
+.setup {
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  color: var(--chalk);
+  background: var(--asphalt);
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.phones > div {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.phone {
+  overflow: hidden;
+  border: 6px solid #3a3f48;
+  border-radius: 2rem;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phones h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.phones ol {
+  margin-top: 1rem !important;
+  padding-left: 1.3rem;
+}
+
+.phones li {
+  margin-top: 0.6rem;
+}
+
+.phones li::marker {
+  font-weight: 800;
+  color: var(--vis);
+}
+
+.phones ol + p {
+  margin-top: 1.25rem !important;
+  font-size: 1rem;
+  color: #b9bdc6;
+}
+
+/* Questions */
+.faq {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: 2rem 4rem;
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.faq details {
+  border-bottom: 1px solid #b9bdb4;
+}
+
+.faq summary {
+  padding-block: 1.1rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq details p {
+  max-width: 40rem;
+  padding-bottom: 1.4rem;
+  color: var(--grit);
+}
+
+/* Close */
+.close {
+  padding-block: clamp(4.5rem, 9vw, 7rem) 2.5rem;
+  background: var(--vis);
+}
+
+.close nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--asphalt);
+}
+
+.close .small {
+  max-width: 44rem;
+}
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .phones,
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modes li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  }
+
+  .modes li p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    font-size: 1.0625rem;
+  }
+
+  .demo {
+    margin-inline: -0.5rem;
+    padding: 0.8rem;
+  }
+
+  .demoModes button {
+    font-size: 0.85rem;
+  }
+
+  .modes li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modes li p {
+    grid-row: auto;
+  }
+
+  .phones > div {
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .playFilm {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.7rem 1rem 0.6rem 0.8rem;
+  }
+
+  .playFilm span {
+    display: none;
+  }
+}
