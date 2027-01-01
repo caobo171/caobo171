@@ -1,0 +1,106 @@
+.column {
+  width: min(100% - 2.5rem, 45rem);
+  margin-inline: auto;
+}
+
+.top {
+  padding-block: 1.5rem 3rem;
+  background: var(--vis);
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+}
+
+.crumbs a:first-child {
+  text-decoration: none;
+}
+
+.top h1 {
+  font-size: clamp(2.3rem, 6vw, 3.6rem);
+}
+
+.top time {
+  display: block;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.list {
+  padding-block: 1.5rem 5rem;
+}
+
+.list article {
+  padding-block: 2rem;
+  border-bottom: 1px solid #b9bdb4;
+}
+
+.list h2 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.list p {
+  margin-block: 0.7rem;
+}
+
+.list time {
+  font-size: 1rem;
+  color: var(--grit);
+}
+
+.article {
+  padding-block: 3rem 5rem;
+}
+
+.column.article > * + * {
+  margin-top: 1.25rem;
+}
+
+.column.article > h2 {
+  margin-top: 3rem;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.article > :is(ul, ol) {
+  padding-left: 1.4rem;
+}
+
+.article li + li {
+  margin-top: 0.5rem;
+}
+
+.article > img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.table :is(th, td) {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid #b9bdb4;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  border-bottom: 2px solid var(--asphalt);
+}

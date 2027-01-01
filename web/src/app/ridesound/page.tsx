@@ -8,6 +8,7 @@ import styles from "./landing.module.css";
 import { ModeIcon } from "./mode-icon";
 import { modes, type Mode } from "./modes";
 import { SoundDemo } from "./sound-demo";
+import { Stores } from "./stores";
 
 // Overpass comes from the lettering on highway signs, made to be read at speed.
 const overpass = Overpass({
@@ -15,10 +16,6 @@ const overpass = Overpass({
   variable: "--font-ride",
   display: "swap",
 });
-
-// Set each one to its store link once that store approves the app.
-const GOOGLE_PLAY_URL: string | null = null;
-const APP_STORE_URL: string | null = null;
 
 const description =
   "Ride Sound changes the sound of your music app so you still hear the song over wind, engines and traffic. For Android and iPhone.";
@@ -37,21 +34,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = { themeColor: "#d7ff3e" };
-
-function Stores() {
-  return (
-    <ul className={styles.stores}>
-      {[
-        { store: "Google Play", href: GOOGLE_PLAY_URL },
-        { store: "the App Store", href: APP_STORE_URL },
-      ].map(({ store, href }) => (
-        <li key={store}>
-          {href ? <a href={href}>Get it on {store}</a> : <span>Coming to {store}</span>}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /** The mode's equalizer curve, from the same numbers the app uses. */
 function Curve({ mode }: { mode: Mode }) {
@@ -215,6 +197,7 @@ export default function RideSoundPage() {
           </p>
           <Stores />
           <nav aria-label="Ride Sound">
+            <Link href="/ridesound/blog">Articles</Link>
             <Link href="/ridesound/support">Support</Link>
             <Link href="/ridesound/privacy">Privacy policy</Link>
             <a href={`mailto:${EMAIL}?subject=Ride%20Sound`}>{EMAIL}</a>
